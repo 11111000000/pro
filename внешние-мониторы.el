@@ -6,15 +6,15 @@
   '(progn
      (require 'exwm-randr)
 
-     (setq exwm-randr-workspace-output-plist '(0 "eDP-1" 1 "DP-3"))
+     (setq exwm-randr-workspace-output-plist '(0 "LVDS-1" 1 "VGA-1"))
 
-     (defun monitor-on-right ()
+     (defun vga-on-right ()
        "Monitor on top with normal orientation."
        (start-process-shell-command
         "xrandr" nil "xrandr --output VGA-1 --auto --rotate normal --output LVDS-1 --auto --left-of VGA-1 --primary")
        (exwm-randr-refresh))
 
-     (defun monitor-on-right-rotate ()
+     (defun vga-on-right-rotate ()
        "Monitor on top with normal orientation."
        (start-process-shell-command
         "xrandr" nil "xrandr --output VGA-1 --auto --rotate left --output LVDS-1 --auto --left-of VGA-1 --primary")
@@ -41,9 +41,9 @@
      (exwm-randr-enable)
 
      (add-hook 'exwm-randr-screen-change-hook
-               'dp-3-on-right)))
-
-
+              'vga-on-right)
+     )
+  )
 
 (provide 'внешние-мониторы)
 ;;; внешние-мониторы.el ends here
