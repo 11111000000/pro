@@ -165,7 +165,7 @@
          (tmpfile (make-temp-file "tik-tok-txt-"))
          (script (or (executable-find "tiktoken-counter.py")
                      (expand-file-name "~/.local/bin/tiktoken-counter.py")))
-         (model (or model "gpt-4"))
+         (model (or model "gpt-4.1"))
          tokens)
     (with-temp-file tmpfile (insert text))
     (unwind-protect
@@ -278,6 +278,7 @@
                      "qwen3.5-397b-a17b" "minimax-m2.5" "glm-5" "qwen3-max-thinking" "qwen3-coder-next" "kimi-k2.5"
                      "gpt-5.2-codex" "gemini-3-flash-preview" "gpt-5.2" "gpt-5.1" "gpt-5.1-codex" "gpt-5.1-codex-max" "deepseek-v3.2-speciale" "deepseek-v3.2"
                      "sonar-pro-search" "minimax-m2" "qwen3-max" "grok-code-fast-1" "gpt-4.1" "gpt-4.1-mini" "gigachat-2-pro" "gigachat-2-max" "gigachat-2"
+                     "gpt-4o-mini-search-preview" "gpt-4o-search-preview"
                      ;; "gpt-5.1-codex-min" "gpt-5.1-codex-max" "gpt-5.1-codex" "gpt-5.2-chat" "gpt-5.2-pro" "gpt-5.4" "gpt-5.4-pro"
                      ;; "gpt-5.2"  "gpt-5-codex" "gpt-5-image" "gpt-5.1" "gpt-5" "gpt-5-pro" "gpt-4.5" "gpt-4.1"
                      ;; "gpt-4.1-mini" "gpt-4.1-nano" "gpt-5.4-nano" "minimax-m2.7" "gpt-5.4-mini" "mistral-small-2603"
@@ -361,7 +362,7 @@
 
   ;; Бэкенд/модель по умолчанию — можно интерактивно менять
   (setq gptel-backend (gptel-get-backend "AI Tunnel"))
-  (setq gptel-model 'gpt-5))
+  (setq gptel-model 'qwen3.5-122b-a10b))
 
 ;;;; 5. Интерактивные команды: переключение backend и модели (с Consult или fallback)
 
@@ -1022,6 +1023,29 @@ You may add brief explanatory text before or after operations, but:
      ;; Ошибка парсера — обычно возвращается (error . DETAIL) или подобная структура
      (t
       (message "gptel-aibo: ошибка парсинга: %S" ops)))))
+
+(use-package eca :vc (:url "https://github.com/editor-code-assistant/eca-emacs" :rev :newest))
+
+(use-package agent-shell
+  :ensure t
+  :bind (:map agent-shell-mode-map
+              ("C-RET" . newline)
+              ("M-RET" . newline)
+              ("RET" . shell-maker-submit)
+              ("C-g" . nil)
+              ("C-с C-g" . agent-shell-interrupt))
+  :custom
+  (agent-shell-header-style 'text)
+  (agent-shell-show-config-icons t)
+  (agent-shell-show-session-id t)
+  (agent-shell-show-welcome-message t)
+  (agent-shell-show-busy-indicator t)
+  (agent-shell-show-context-usage-indicator 'detailed)
+  (agent-shell-confirm-interrupt nil)
+  (agent-shell-prefer-session-resume t)
+  (agent-shell-embed-file-size-limit 102400))
+
+(add-to-list 'exec-path "/home/zoya/.opencode/bin")
 
 ;;(require 'gptel-hotfix)
 
